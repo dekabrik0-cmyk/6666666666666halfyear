@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8f4fb" />
+    <meta
+      name="description"
+      content="Маленький сайт к нашим шести месяцам вместе"
+    />
+    <title>Наши 6 месяцев</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Prata&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="is-locked">
+    <main id="gameGate" class="game-gate" aria-label="Несколько игр перед открытием сайта">
+      <div class="game-orb game-orb--one"></div>
+      <div class="game-orb game-orb--two"></div>
+
+      <section class="quest-card">
+        <header class="quest-header">
+          <div>
+            <span class="eyebrow">квест, который я сделал для тебя</span>
+            <h1 id="questTitle">Добеги до&nbsp;меня</h1>
+          </div>
+          <div class="level-counter" aria-live="polite">
+            <span>уровень</span>
+            <strong><span id="levelNumber">1</span>/4</strong>
+          </div>
+        </header>
+
+        <div class="quest-progress" aria-label="Прогресс квеста">
+          <span class="is-active"></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="stage-stack">
+          <section id="runnerStage" class="quest-stage is-active" aria-label="Уровень с динозавриком">
+            <div class="canvas-wrap">
+              <canvas id="gameCanvas" width="820" height="310" aria-label="Игра с динозавриком"></canvas>
+              <div id="gameMessage" class="game-message">
+                <div class="dino-badge" aria-hidden="true">🦖</div>
+                <h2>Первый уровень</h2>
+                <p>Перепрыгни 10 препятствий. Если заденешь одно — ничего страшного.</p>
+                <button id="startButton" class="primary-button" type="button">Побежали</button>
+              </div>
+              <div class="runner-score"><span id="score">0</span> / 10</div>
+            </div>
+            <div class="game-controls">
+              <p><kbd>Пробел</kbd> или <kbd>↑</kbd> — прыгнуть</p>
+              <button id="jumpButton" class="jump-button" type="button" aria-label="Прыгнуть"><span>↑</span> прыгнуть</button>
+            </div>
+          </section>
+
+          <section id="memoryStage" class="quest-stage" aria-label="Игра на память">
+            <div class="stage-heading">
+              <span>уровень 02</span>
+              <h2>Найди все пары</h2>
+              <p>Некоторые вещи просто созданы друг для друга.</p>
+            </div>
+            <div id="memoryGrid" class="memory-grid"></div>
+            <p id="memoryStatus" class="stage-status" aria-live="polite">Найдено пар: 0 / 4</p>
+          </section>
+
+          <section id="riddleStage" class="quest-stage" aria-label="Уровень с загадками">
+            <div class="riddle-layout">
+              <div class="stage-heading">
+                <span>уровень 03</span>
+                <h2>Три загадки</h2>
+                <p>Здесь скорость уже не поможет.</p>
+              </div>
+              <div id="riddleCard" class="riddle-card">
+                <span id="riddleCount">вопрос 1 / 3</span>
+                <h3 id="riddleQuestion"></h3>
+                <div id="riddleOptions" class="riddle-options"></div>
+                <p id="riddleFeedback" class="riddle-feedback" aria-live="polite"></p>
+              </div>
+            </div>
+          </section>
+
+          <section id="puzzleStage" class="quest-stage" aria-label="Фотоголоволомка">
+            <div class="puzzle-layout">
+              <div class="stage-heading">
+                <span>финальный уровень</span>
+                <h2>Собери момент</h2>
+                <p>Передвигай кусочки в пустую клетку и восстанови фотографию.</p>
+                <div class="puzzle-preview">
+                  <img src="photo_66_2026-07-14_15-09-12.jpg" alt="Подсказка для головоломки" />
+                  <span>подсказка</span>
+                </div>
+              </div>
+              <div>
+                <div id="photoPuzzle" class="photo-puzzle" aria-label="Скользящая головоломка"></div>
+                <div class="puzzle-meta">
+                  <span>ходов: <strong id="moveCount">0</strong></span>
+                  <button id="reshufflePuzzle" type="button">перемешать заново</button>
+                </div>
+                <button id="giveUpPuzzle" class="give-up-button" type="button">
+                  сдаюсь
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div id="unlockCurtain" class="unlock-curtain" aria-hidden="true">
+      <div>
+        <span>10 / 10</span>
+        <p>уровень пройден</p>
+      </div>
+    </div>
+
+    <main id="memorySite" class="memory-site" aria-hidden="true">
+      <nav class="topbar">
+        <a class="mark" href="#top" aria-label="В начало">6 <span>♡</span></a>
+        <div class="nav-links">
+          <a href="#about">о нас</a>
+          <a href="#moments">моменты</a>
+        </div>
+      </nav>
+
+      <section id="top" class="hero">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">наша маленькая дата</span>
+          <h1>Шесть месяцев<br /><em>вместе</em></h1>
+          <p>
+            Я собрал здесь сообщения, ночные разговоры, случайные фото и
+            моменты, которые за эти полгода стали только нашими.
+          </p>
+          <a class="soft-link" href="#about">листай дальше <span>↓</span></a>
+        </div>
+
+        <div class="hero-photos reveal reveal--delay">
+          <figure class="hero-photo hero-photo--back">
+            <img src="photo_43_2026-07-14_15-09-12.jpg" alt="Один из наших моментов" />
+          </figure>
+          <figure class="hero-photo hero-photo--front">
+            <img src="photo_66_2026-07-14_15-09-12.jpg" alt="Мы вместе" />
+          </figure>
+          <div class="date-stamp">
+            <span>half a year</span>
+            <strong>6</strong>
+            <span>months</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="about-section">
+        <div class="section-number">01</div>
+        <div class="about-title reveal">
+          <span class="eyebrow">коротко о главном</span>
+          <h2>Мне нравится<br />наше <em>«мы»</em></h2>
+        </div>
+        <div class="about-copy reveal">
+          <p class="lead">
+            За эти полгода у нас набралось много всего: смешного, странного,
+            тёплого, иногда сложного — зато настоящего.
+          </p>
+          <p>
+            Я не хочу делать из этого идеальную историю. Мне нравится именно
+            наша: с нелепыми ракурсами, поздними звонками, разным настроением и
+            желанием всё равно быть рядом.
+          </p>
+        </div>
+      </section>
+
+      <section class="numbers reveal" aria-label="Наши шесть месяцев в цифрах">
+        <div><strong>6</strong><span>месяцев</span></div>
+        <div><strong>71</strong><span>сохранённый момент</span></div>
+        <div><strong>1</strong><span>наша история</span></div>
+      </section>
+
+      <section class="film-section" aria-label="Лента фотографий">
+        <div class="film-track" id="filmTrack"></div>
+      </section>
+
+      <section id="moments" class="gallery-section">
+        <div class="gallery-heading reveal">
+          <div>
+            <span class="eyebrow">без хронологии и фильтров</span>
+            <h2>Наши моменты</h2>
+          </div>
+          <button id="randomMoment" class="outline-button" type="button">
+            случайный кадр ↗
+          </button>
+        </div>
+        <div id="photoGallery" class="photo-gallery"></div>
+      </section>
+
+      <section class="closing">
+        <div class="closing-card reveal">
+          <span class="eyebrow">и это только начало</span>
+          <h2>С нашими<br /><em>шестью месяцами</em></h2>
+          <p>Спасибо тебе за эти шесть месяцев. Я очень рад, что эта история — наша.</p>
+          <span class="signature">♡</span>
+        </div>
+      </section>
+
+      <footer>
+        <span>сделано мной для тебя</span>
+        <a href="#top">наверх ↑</a>
+      </footer>
+    </main>
+
+    <dialog id="lightbox" class="lightbox">
+      <button id="closeLightbox" class="lightbox-close" type="button" aria-label="Закрыть">×</button>
+      <button id="prevPhoto" class="lightbox-arrow lightbox-arrow--prev" type="button" aria-label="Предыдущее фото">←</button>
+      <img id="lightboxImage" src="" alt="Наш случайный момент" />
+      <button id="nextPhoto" class="lightbox-arrow lightbox-arrow--next" type="button" aria-label="Следующее фото">→</button>
+      <span id="lightboxCounter" class="lightbox-counter"></span>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
